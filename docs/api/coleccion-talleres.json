@@ -1,0 +1,380 @@
+{
+  "info": {
+    "_postman_id": "852abff3-2285-446d-8d84-db0cd02b85ee",
+    "name": "API Talleres - El Faro",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51257729",
+    "_collection_link": "https://go.postman.co/collection/51257729-852abff3-2285-446d-8d84-db0cd02b85ee?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Listar talleres → 200",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/talleres",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "talleres"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Detalle de taller → 200",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/talleres/1",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "talleres",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Detalle de taller inexistente → 404",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/talleres/9999",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "talleres",
+            "9999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear taller válido → 201",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"docente_id\": 1,\r\n  \"nombre\": \"Fotografía Urbana\",\r\n  \"descripcion\": \"Recorridos fotográficos por la ciudad.\",\r\n  \"categoria\": \"Fotografía\",\r\n  \"dia_semana\": \"Sábado\",\r\n  \"hora_inicio\": \"10:00\",\r\n  \"duracion_minutos\": 90,\r\n  \"cupo\": 12,\r\n  \"precio\": 25000,\r\n  \"fecha_inicio\": \"2026-12-22\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/talleres",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "talleres"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear taller con datos inválidos → 422",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nombre\": \"\",\r\n  \"cupo\": 50,\r\n  \"precio\": -100\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/talleres",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "talleres"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Modificar taller → 200",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"docente_id\": 1,\r\n  \"nombre\": \"Taller Editado por API\",\r\n  \"descripcion\": \"Descripción actualizada.\",\r\n  \"categoria\": \"Música\",\r\n  \"dia_semana\": \"Jueves\",\r\n  \"hora_inicio\": \"18:00\",\r\n  \"duracion_minutos\": 90,\r\n  \"cupo\": 15,\r\n  \"precio\": 18000,\r\n  \"fecha_inicio\": \"2026-12-25\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/talleres/2",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "talleres",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Eliminar taller con inscriptos → 409",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/talleres/1",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "talleres",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Eliminar taller vacío → 204",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/talleres/2",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "talleres",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Inscribir alumno válido → 201",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nombre_alumno\": \"María Gómez\",\r\n  \"email\": \"maria.gomez@example.com\",\r\n  \"telefono\": \"11-5555-4321\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/talleres/3/inscripciones",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "talleres",
+            "3",
+            "inscripciones"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Inscribir en taller completo → 422",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nombre_alumno\": \"Carlos Ruiz\",\r\n  \"email\": \"carlos.ruiz@example.com\",\r\n  \"telefono\": \"11-4444-3333\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/talleres/1/inscripciones",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "talleres",
+            "1",
+            "inscripciones"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

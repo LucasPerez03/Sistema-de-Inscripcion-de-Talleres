@@ -1,0 +1,38 @@
+Table docentes {
+  id bigint [pk, increment]
+  nombre varchar(255) [not null]
+  email varchar(255) [not null, unique]
+  especialidad varchar(255) [not null]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table talleres {
+  id bigint [pk, increment]
+  docente_id bigint [not null, ref: > docentes.id]
+  nombre varchar(255) [not null, note: 'La aplicación normaliza la primera letra a mayúscula']
+  descripcion text [null]
+  categoria varchar(255) [not null, note: 'La aplicación normaliza la primera letra a mayúscula']
+  dia_semana varchar(255) [not null, note: 'Validación en aplicación: lunes a sábado']
+  hora_inicio time [not null, note: 'La aplicación ofrece horarios cada 30 minutos y evita solapamientos del mismo docente el mismo día']
+  duracion_minutos smallint [not null, note: 'unsigned; validación en aplicación: 30, 60 o 90 minutos']
+  cupo tinyint [not null, note: 'unsigned, entre 1 y 30']
+  precio decimal(10, 2) [not null, note: 'Validación en aplicación: mínimo 10000']
+  fecha_inicio date [not null]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table inscripciones {
+  id bigint [pk, increment]
+  taller_id bigint [not null, ref: > talleres.id]
+  nombre_alumno varchar(255) [not null]
+  email varchar(255) [not null]
+  telefono varchar(255) [null, note: 'Validación en aplicación: opcional, hasta 50 dígitos']
+  created_at timestamp [note: 'Fecha de inscripción']
+  updated_at timestamp
+
+  Indexes {
+    (taller_id, email) [unique, name: 'inscripciones_taller_id_email_unique']
+  }
+}
